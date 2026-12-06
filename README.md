@@ -50,3 +50,19 @@ Inside Airbnb.
 - HistGradientBoostingRegressor - прогнозирование стоимости аренды.
 
 Модель созранена в models/model.pkl.
+
+## Docker Batch
+
+Обучение модели выполняется автоматически в Docker-контейнере train.
+
+Сборка образа:
+docker compose build train
+
+Запуск обучения:
+docker compose up --exit-code-from train train
+
+Проверка статуса контейнера:
+docker compose ps -a
+
+Проверка сохранённой модели:
+docker compose run --rm --no-deps train ls -lh /app/models

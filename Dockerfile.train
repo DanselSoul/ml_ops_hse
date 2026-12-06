@@ -1,0 +1,15 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    boto3==1.42.97 \
+    pandas==2.3.3 \
+    python-dotenv==1.2.1 \
+    scikit-learn==1.6.1 \
+    numpy==2.0.2 \
+    scipy==1.13.1
+
+COPY src/train.py src/train.py
+
+CMD ["python", "-u", "src/train.py"]
