@@ -85,4 +85,5 @@ Swagger: http://localhost:8000/docs
     "property_type": "Entire rental unit",
     "room_type": "Entire home/apt"
 }
+'''
 API возвращает прогноз стоимости аренды в JSON.
