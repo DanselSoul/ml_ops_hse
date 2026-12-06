@@ -55,14 +55,34 @@ Inside Airbnb.
 
 Обучение модели выполняется автоматически в Docker-контейнере train.
 
-Сборка образа:
-docker compose build train
+## Docker API
 
-Запуск обучения:
-docker compose up --exit-code-from train train
+FastAPI загружает обученный sklearn Pipeline из общего
+Docker volume и предоставляет POST /predict для
+прогнозирования стоимости аренды.
 
-Проверка статуса контейнера:
-docker compose ps -a
+### Запуск проекта
 
-Проверка сохранённой модели:
-docker compose run --rm --no-deps train ls -lh /app/models
+```bash
+docker compose up --build
+```
+
+### Проверка API
+
+Swagger: http://localhost:8000/docs
+
+Пример тела запроса POST /predict:
+```json
+{
+    "latitude": 51.5111,
+    "longitude": -0.19825,
+    "accommodates": 2,
+    "bathrooms": 1,
+    "bedrooms": 1,
+    "beds": 1,
+    "minimum_nights": 4,
+    "neighbourhood_cleansed": "Kensington and Chelsea",
+    "property_type": "Entire rental unit",
+    "room_type": "Entire home/apt"
+}
+API возвращает прогноз стоимости аренды в JSON.
