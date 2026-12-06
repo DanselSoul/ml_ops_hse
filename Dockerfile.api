@@ -1,0 +1,16 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    pandas==2.3.3 \
+    scikit-learn==1.6.1 \
+    numpy==2.0.2 \
+    scipy==1.13.1 \
+    fastapi==0.115.12 \
+    uvicorn==0.34.3
+
+COPY src/api.py src/api.py
+
+# поднимаем фастапи
+CMD ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000"]
